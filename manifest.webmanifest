@@ -1,7 +1,7 @@
 {
  "id": "/Gorord-Editor/",
- "name": "Maki 動画・画像エディタ",
- "short_name": "Maki",
+ "name": "Gorord 動画・画像エディタ",
+ "short_name": "Gorord",
  "description": "ブラウザだけで動く動画・画像編集ソフト。60コマの書き出し、マルチトラックのタイムライン、自動字幕、手ぶれ補正、色の調整、レイヤー編集。素材はこの端末の中だけで処理します。",
  "lang": "ja",
  "start_url": "./",

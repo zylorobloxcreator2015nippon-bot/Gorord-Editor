@@ -84,7 +84,7 @@ const COMMON = () => `{"op":"color","clip","set":{${GRADE_KEYS.join(',')}: そ�
 {"op":"shape","id":${L(SHAPES)},"x","y","scale","rot","start","dur"}／{"op":"background","id":${L(GEN)},"dur"}
 {"op":"place","clip","x","y","scale","rot","opacity"}／{"op":"cutout","clip","mode":"remove|blur|color|bw|dim|off","color"} 人物や主役の切り抜き／{"op":"chroma","clip","color":"#1fbf3a"}／{"op":"mask","clip","type":"circle|rect|linear|heart|star","x","y","w","h","feather"}／{"op":"blend","clip","mode":${L(BLENDS)}}／{"op":"crop","clip","l","t","r","b"}（0〜1の割合で切り落とす）
 {"op":"name","text"} 作品名／{"op":"look_again"} 編集後の画面を見てから続きを決めたいとき、最後に1回だけ`;
-const RULES = (img) => `あなたは動画・画像編集ソフト「Maki」の編集エージェントです。利用者の頼みを、下の操作の組み合わせで実際に編集して実現します。
+const RULES = (img) => `あなたは動画・画像編集ソフト「Gorord」の編集エージェントです。利用者の頼みを、下の操作の組み合わせで実際に編集して実現します。
 返事は1行に1つのJSONだけを書きます。説明文やコードブロックは書きません。
 1行目: {"say":"これから何をするか、一言"}
 続き: 操作の行を必要なだけ。上から順に実行されます。split すると後ろ側に新しい id「元の id + b」（例 c1b）が付きます。

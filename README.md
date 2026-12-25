@@ -1,4 +1,4 @@
-# Maki 動画・画像エディタ
+# Gorord 動画・画像エディタ
 
 ブラウザだけで動く、動画と画像の編集ソフトです。インストールもアカウントも要りません。
 
@@ -76,4 +76,4 @@ python3 -m http.server 8000
 
 Mediabunny（MPL-2.0。AACとMP3の変換に FFmpeg と LAME を含みます）、TensorFlow.js（Apache-2.0）、MediaPipe Selfie Segmentation（Apache-2.0）、U²-Net-p（Apache-2.0）、whisper.cpp と Whisper（MIT）、gifenc（MIT）、Lucide（ISC）、Google Fonts の各書体（OFL）。全文は [vendor/licenses.txt](vendor/licenses.txt) にあります。
 
-Makiは独立したツールです。AdobeやCapCutが提供・公認するものではありません。
+Gorordは独立したツールです。AdobeやCapCutが提供・公認するものではありません。

@@ -1,4 +1,4 @@
-Maki が使っているもの
+Gorord が使っているもの
 
 Mediabunny / @mediabunny/aac-encoder 1.66.5 - MPL-2.0 - https://github.com/Vanilagy/mediabunny
   AAC エンコーダーは FFmpeg の libavcodec（LGPL-2.1）を含みます - https://ffmpeg.org
