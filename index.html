@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Maki 動画・画像エディタ</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="description" content="ブラウザだけで動く動画・画像編集ソフト。60コマの書き出し、マルチトラックのタイムライン、自動字幕、手ぶれ補正、色の調整、レイヤー編集。素材はこの端末の中だけで処理します。">
+<meta name="theme-color" content="#19191b">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Maki">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="canonical" href="https://zylorobloxcreator2015nippon-bot.github.io/Gorord-Editor/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="Maki">
+<meta property="og:title" content="Maki 動画・画像エディタ">
+<meta property="og:description" content="ブラウザだけで動く動画・画像編集ソフト。60コマの書き出し、マルチトラックのタイムライン、自動字幕、手ぶれ補正、色の調整、レイヤー編集。素材はこの端末の中だけで処理します。">
+<meta property="og:url" content="https://zylorobloxcreator2015nippon-bot.github.io/Gorord-Editor/">
+<meta property="og:image" content="https://zylorobloxcreator2015nippon-bot.github.io/Gorord-Editor/docs/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="app" data-mode="video">
+  <header id="top">
+    <button id="b-menu" class="logo" aria-label="メニューを開く">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M2 20.5h10a8.5 8.5 0 1 0-8.5-8.5"/><path d="M12 7.5a4.5 4.5 0 1 0 4.5 4.5"/></svg>
+      <b>Maki</b>
+    </button>
+    <div class="seg" id="modes" role="group" aria-label="編集モード">
+      <button data-mode="video" aria-pressed="true">動画</button><button data-mode="image" aria-pressed="false">画像</button>
+    </div>
+    <nav id="menubar" aria-label="メニュー"></nav>
+    <span class="sp"></span>
+    <div id="wsbar" role="tablist" aria-label="作業の切り替え"></div>
+    <button id="pname" class="pname" aria-label="作品名を変更"></button>
+    <span class="sp"></span>
+    <button id="b-undo" class="ib" aria-label="元に戻す" title="元に戻す"></button>
+    <button id="b-redo" class="ib" aria-label="やり直す" title="やり直す"></button>
+    <span id="share-slot"></span>
+    <button id="b-export" class="btn pri">書き出し</button>
+  </header>
+
+  <div id="work" hidden></div>
+  <div id="opts" role="toolbar" aria-label="ツールの設定"></div>
+  <nav id="rail" aria-label="ツール"></nav>
+  <section id="insp" class="dock" aria-label="ソースと設定"></section>
+  <section id="lib" class="dock" aria-label="素材と一覧"></section>
+
+  <div id="shd"></div>
+  <main id="stage" aria-label="仕上がり">
+    <div id="view"><canvas id="cv"></canvas><canvas id="ov"></canvas><div id="sbox" hidden></div></div>
+    <p id="boot">編集画面を準備しています…</p>
+    <div id="status" hidden></div>
+    <div id="hint" hidden></div>
+  </main>
+  <div id="bar" role="toolbar" aria-label="再生"></div>
+
+  <section id="tl" aria-label="タイムライン">
+    <div id="tlbar" role="toolbar" aria-label="タイムラインの操作"></div>
+    <div id="tlbox">
+      <div id="tl-scroll">
+        <div id="tl-in"><div id="rulerbox"><button id="corner" aria-label="段の操作"><b></b></button><canvas id="ruler"></canvas></div><div id="snapline"></div><button id="tl-add" aria-label="素材を追加"></button></div>
+      </div>
+      <div id="playhead" aria-hidden="true"></div>
+    </div>
+  </section>
+  <canvas id="meter" aria-label="音量"></canvas>
+  <section id="layers" aria-label="レイヤー"></section>
+
+  <section id="log" aria-label="AIエージェントとのやりとり" hidden></section>
+  <form id="ask" autocomplete="off">
+    <span class="face" aria-hidden="true"><svg viewBox="0 0 24 24" width="21" height="21"><path d="M2 20.5h10a8.5 8.5 0 1 0-8.5-8.5"/><path d="M12 7.5a4.5 4.5 0 1 0 4.5 4.5"/></svg></span>
+    <input id="ask-in" type="text" placeholder="AIに頼む：例「テンポよく切って字幕も」" aria-label="AIエージェントへの指示" enterkeyhint="send">
+    <button type="button" id="ask-mic" class="ib" aria-label="声で指示" hidden></button>
+    <button type="submit" id="ask-go" class="ib go" aria-label="送る"></button>
+  </form>
+
+  <nav id="tools" aria-label="編集ツール"></nav>
+  <section id="sheet" class="panel" aria-label="設定" hidden></section>
+</div>
+<input id="file" type="file" multiple accept="video/*,image/*,audio/*,.mkv,.mov,.heic" hidden>
+<input id="file2" type="file" hidden>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
