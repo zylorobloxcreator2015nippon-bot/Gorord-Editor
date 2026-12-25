@@ -145,7 +145,7 @@ const byName = (t) => {
 export function local(text) {
   text = tidy(String(text)).replace(/[「『"]((?:えっ?と|えー+と?|あのー*|うーん|まあ|なんか)[ー、]*)[」』"]/g, '$1'); // 言いよどみは、入れる文字ではなく切る相手として読む
   const Q = [], back = (t) => t.replace(/[\uE100-\uE1FF]/g, (c) => Q[c.charCodeAt(0) - 0xe100]); text = text.replace(/[「『"][^」』"]*[」』"]/g, (m) => String.fromCharCode(0xe100 + Q.push(m) - 1)); // 「」の中では区切らない
-  const ops = [], miss = [], key = (o) => JSON.stringify(o), parts = text.split(/[、。,\n!]+|(?<=して)(?=.{4,})|(?<=(?:[けめしきれい]|[^\uE100-\uE1FF]っ)て)(?=(?!いう|感じ|書|[くほみあおも]).{5,})/).map((x) => back(x).trim()).filter((x) => x.length > 1);
+  const ops = [], miss = [], key = (o) => JSON.stringify(o), parts = text.split(/[、。,\n!]+|(?<=して)(?=[^\uE100-\uE1FF].{3,})|(?<=(?:[けめしきれい]|[^\uE100-\uE1FF]っ)て)(?=(?!いう|感じ|書|[くほみあおも\uE100-\uE1FF]).{5,})|(?<!(?:入れ|付け|つけ|追加し|出し|書い|のせ|載せ)て)(?<=て)(?=[\uE100-\uE1FF](?:を|って|と|が))|(?<=て[\uE100-\uE1FF])(?=(?!を|って|と|が|の|に|は|も|で).{3,})/).map((x) => back(x).trim()).filter((x) => x.length > 1);
   for (const t of parts) {
     clause = t; const bare = t.replace(/[「『"][^」』"]*[」』"]/g, '「」'), hits = []; let done = false;
     for (const [rx, fn, mix] of RULES) { const m = rx.exec(/「/.test(rx.source) ? t : bare); if (!m || (mix && done)) continue; const r = fn(m, bare); if (!r) continue; for (const o of Array.isArray(r) ? r : [r]) if (o && !hits.some((x) => x.op === o.op && x.id === o.id && x.clip === o.clip && o.op !== 'color' && o.op !== 'cut')) hits.push(o); if (!mix) { done = true; break; } }
